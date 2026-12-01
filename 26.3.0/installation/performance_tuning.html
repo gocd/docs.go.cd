@@ -336,11 +336,14 @@
 <li>The system file descriptor limit can be increased by setting <code>fs.file-max</code> in the file <code>/etc/sysctl.conf</code>. To set the limit to <code>65535</code> use <code>echo &quot;fs.file-max = 65535&quot; &gt;&gt; /etc/sysctl.conf</code></li>
 </ol>
 <h4 id="agent">Agent</h4>
-<p>When the GoCD agent is running pipelines with verbose output, many artifacts etc. you may encounter <code>java.lang.OutOfMemoryError: Java heap space</code> in the log files. It is a sign to increase memory limit. To do so tune <code>set.AGENT_STARTUP_ARGS</code> in the aforementioned <code>wrapper-properties.conf</code>.</p>
+<p>When the GoCD agent is running pipelines with verbose output, many artifacts etc. you may encounter <code>java.lang.OutOfMemoryError: Java heap space</code> in the log files. It is a sign to increase memory limit. To do so append to <code>AGENT_STARTUP_ARGS</code> in the aforementioned <code>wrapper-properties.conf</code>.</p>
 <div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-shell" data-lang="shell"><span style="display:flex;"><span><span style="color:#080;font-style:italic">###### System properties for GoCD agent ######</span>
 </span></span><span style="display:flex;"><span><span style="color:#080;font-style:italic"># Set a memory limit of 1GB for the agent process. We recommend that you do not use more than half your system memory.</span>
-</span></span><span style="display:flex;"><span>set.AGENT_STARTUP_ARGS<span style="color:#666">=</span>-Xms128m -Xmx1024m
-</span></span></code></pre></div><h3 id="tuning-your-jvm">Tuning your JVM</h3>
+</span></span><span style="display:flex;"><span>set.default.AGENT_STARTUP_ARGS_INTERNAL<span style="color:#666">=</span>%AGENT_STARTUP_ARGS% -Xmx1024m
+</span></span><span style="display:flex;"><span>set.AGENT_STARTUP_ARGS<span style="color:#666">=</span>%AGENT_STARTUP_ARGS_INTERNAL%
+</span></span></code></pre></div><p>Append to the default <code>AGENT_STARTUP_ARGS</code> rather than replacing them, as they include JVM options needed by the agent. The
+intermediate <code>set.default</code> variable is needed to stop the wrapper duplicating the appended values.</p>
+<h3 id="tuning-your-jvm">Tuning your JVM</h3>
 <p>Ensure that the latest JVM is used always, as there are major performance improvements with every release.</p>
 <p>The minimum and maximum JVM heap space allocated to the GoCD server affects its performance. GoCD uses default values of <code>512m</code> and <code>1024m</code> for minimum and maximum JVM heap sizes respectively. However, for production environments, we recommend setting the minimum and maximum values to an identical value.</p>
 <p>If the GoCD server is facing performance issues we recommend at least doubling the values in the heap settings and measuring
