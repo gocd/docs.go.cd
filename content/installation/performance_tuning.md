@@ -43,13 +43,17 @@ For linux/unix users running large setups, an exception might be seen in ```go-s
 
 #### Agent
 
-When the GoCD agent is running pipelines with verbose output, many artifacts etc. you may encounter `java.lang.OutOfMemoryError: Java heap space` in the log files. It is a sign to increase memory limit. To do so tune `set.AGENT_STARTUP_ARGS` in the aforementioned `wrapper-properties.conf`.
+When the GoCD agent is running pipelines with verbose output, many artifacts etc. you may encounter `java.lang.OutOfMemoryError: Java heap space` in the log files. It is a sign to increase memory limit. To do so append to `AGENT_STARTUP_ARGS` in the aforementioned `wrapper-properties.conf`.
 
 ```shell
 ###### System properties for GoCD agent ######
 # Set a memory limit of 1GB for the agent process. We recommend that you do not use more than half your system memory.
-set.AGENT_STARTUP_ARGS=-Xms128m -Xmx1024m
+set.default.AGENT_STARTUP_ARGS_INTERNAL=%AGENT_STARTUP_ARGS% -Xmx1024m
+set.AGENT_STARTUP_ARGS=%AGENT_STARTUP_ARGS_INTERNAL%
 ```
+
+Append to the default `AGENT_STARTUP_ARGS` rather than replacing them, as they include JVM options needed by the agent. The
+intermediate `set.default` variable is needed to stop the wrapper duplicating the appended values.
 
 ### Tuning your JVM
 
