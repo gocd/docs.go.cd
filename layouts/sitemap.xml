@@ -1,0 +1,17 @@
+{{- /*
+  Overrides Hugo's embedded sitemap. baseURL is intentionally empty (the same build is served from both
+  /<version>/ and /current/), so .Permalink would be "https://example.org/...". Use currentBaseURL instead.
+*/ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- range where .Pages "Sitemap.Disable" "ne" true }}
+  {{- if and .RelPermalink (not (in (slice "taxonomy" "term") .Kind)) }}
+  <url>
+    <loc>{{ site.Params.currentBaseURL }}{{ .RelPermalink }}</loc>
+    {{- if not .Lastmod.IsZero }}
+    <lastmod>{{ safeHTML (.Lastmod.Format "2006-01-02T15:04:05-07:00") }}</lastmod>
+    {{- end }}
+  </url>
+  {{- end }}
+  {{- end }}
+</urlset>
