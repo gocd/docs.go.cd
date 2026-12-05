@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>{{ .Permalink }}</title>
+    <title>{{ .Page.RelPermalink }}</title>
 
     <script type="application/javascript">
      var currentPage = window.location.href;
-     var relativeDestination = "{{ .Permalink }}";
+     var relativeDestination = "{{ .Page.RelPermalink }}";
      var fragment = window.location.hash;
 
      if (currentPage.includes("localhost")) {
