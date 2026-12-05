@@ -4,6 +4,7 @@ title = "GoCD User Documentation"
 uglyUrls = true
 theme = "hugo-book"
 relativeURLs = true
+disableKinds = ["rss"]
 pygmentsCodefences = true
 pygmentsStyle = "emacs"
 
