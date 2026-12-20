@@ -1390,7 +1390,7 @@ The config repo `<git>` material element specifies the location of your code bas
 
 **Notes:**
 
-git versions 1.9 and above are supported by Go.
+git versions 2.11 and above are supported.
 
 If 'branch' is defined, Go will check out the specified branch. Otherwise, Go will check out the master branch.
 
@@ -2414,7 +2414,7 @@ The `<git>` element specifies the location of your code base in a GIT repository
 
 **Notes:**
 
-git versions 1.7 and above are supported by Go.
+git versions 2.11 and above are supported.
 
 If 'branch' is defined, Go will check out the specified branch. Otherwise, Go will check out the master branch.
 
