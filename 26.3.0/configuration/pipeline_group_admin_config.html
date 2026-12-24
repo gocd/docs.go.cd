@@ -314,13 +314,13 @@
 
       
 <article class="markdown"><h1 id="gocd-pipeline-groups-administration">GoCD Pipeline Groups Administration</h1>
-<p>Pipeline Group Administrators in GoCD can add, remove and edit pipelines in their respective pipeline groups. They can do these operations via the UI as well by editing the config XML of the pipeline group. They can also manage the templates and add any package repositories with the help of plugins.</p>
+<p>Pipeline Group Administrators in GoCD can add, remove and edit pipelines in their respective pipeline groups, and manage who can view, operate and administer those groups. They can do these operations via the UI or the APIs. They can also create templates and add package repositories with the help of plugins.</p>
 <h2 id="administration-using-ui">Administration using UI</h2>
-<p>The Pipelines page for a pipeline group administrator looks as follows. The controls on the page allows her to edit, clone, delete and move any pipeline.</p>
+<p>The Pipelines page for a pipeline group administrator looks as follows. The controls on the page allow them to edit, clone, delete and move any pipeline, and to edit the permissions of their pipeline groups.</p>
 <p><img src="../images/group_admin_config_ui.png" alt=""></p>
-<h2 id="administration-using-xml">Administration using XML</h2>
-<p>The tab &ldquo;Config XML&rdquo; shows the XML snippets of each pipeline group. The user can toggle between different pipeline groups and view/edit them one at a time.</p>
-<p><img src="../images/group_admin_config_xml.png" alt=""></p>
+<h2 id="administration-using-apis">Administration using APIs</h2>
+<p>Pipeline group administrators can manage pipelines within their groups using the <a href="https://api.gocd.org/current/#pipeline-config">Pipeline Config API</a>, and the name and permissions of their groups using the <a href="https://api.gocd.org/current/#pipeline-group-config">Pipeline Group Config API</a>.</p>
+<p>Pipelines can also be defined as code in a <a href="../advanced_usage/pipelines_as_code.html">configuration repository</a>, where the configuration repository&rsquo;s rules allow it to define pipelines in the group.</p>
 <h2 id="administration-using-templates">Administration using Templates</h2>
 <p>The pipeline group administrator will be able to manage the templates from the template section. They will be able to create new templates and use existing pipeline templates.</p>
 <p><img src="../images/group_admin_template.png" alt=""></p>
@@ -371,7 +371,7 @@
     <nav id="TableOfContents">
   <ul>
     <li><a href="#administration-using-ui">Administration using UI</a></li>
-    <li><a href="#administration-using-xml">Administration using XML</a></li>
+    <li><a href="#administration-using-apis">Administration using APIs</a></li>
     <li><a href="#administration-using-templates">Administration using Templates</a></li>
     <li><a href="#administration-using-package-repository">Administration using Package Repository</a></li>
   </ul>
