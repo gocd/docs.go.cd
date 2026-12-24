@@ -18,17 +18,13 @@ In case of a successful merge, user would see a success message as below:
 
 ## Merge Conflicts
 
-### Handling conflict while using Config XML tab (GoCD Administrator)
+### Handling conflict while using Config XML tab (GoCD System Administrator)
 
 In case of a conflict, GoCD provides an interface with the latest version of config along with the changes made by the user. As an example, if the same job was re-named by two users concurrently, the changes from first user would be successfully saved while the second user would see a page similar to the one displayed in the image below.
 
 User needs to re-apply their changes displayed on the left-hand pane, to the editable version on the right and save again.
 
 ![](../images/config_xml_merge_conflict.png)
-
-### Handling conflict while using Config XML tab (Pipeline group administrator)
-
-![](../images/group_admin_merge_conflict.png)
 
 ### Handling conflict while updating configuration via other Admin tabs
 

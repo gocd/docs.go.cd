@@ -30,8 +30,6 @@ A SCM material plugin lets pipeline group admins provide details of the correspo
 3. Use the check connection button to ensure that Go can work with this SCM.
 4. On "Save" plugin validates user inputs.
 
-Note: Currently to associate an existing SCM material to a pipeline you will need to edit the Config XML.
-
 #### SCM material uniqueness (fingerprint):
 Each SCM material plugin defines a subset of its properties as a *SCM fingerprint*. e.g. SCM `url` and `branch` could be included while `username` and `password` could be excluded. SCM names are **not** part of SCM fingerprint. It is not permitted to multiple SCMs having the same SCM fingerprint. An attempt to do so will result in an error message like this:
 

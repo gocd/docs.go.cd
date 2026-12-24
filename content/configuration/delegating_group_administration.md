@@ -51,4 +51,4 @@ As a group administrator of a pipeline group, a user is privileged to:
 - Use APIs to view and operate (trigger, rerun stages etc.) all the pipelines in this group.
 - Use APIs to edit pipelines belonging to this group.
 
-> **Note:** A group administrator can access "Pipelines" and "Config XML" tabs on the Administration page to [view and edit his/her pipeline groups](pipeline_group_admin_config.html). He/She cannot access Server Configuration or perform user management. While a group administrator cannot access Pipeline Templates either, they can use existing templates for pipelines within their pipeline group.
+> **Note:** A group administrator can access the "Pipelines" tab on the Administration page to [view and edit their pipeline groups](pipeline_group_admin_config.html). They cannot access Server Configuration or perform user management. A group administrator can create new templates, and use existing templates for pipelines within their pipeline group, but can only edit templates they have been made an administrator of.
