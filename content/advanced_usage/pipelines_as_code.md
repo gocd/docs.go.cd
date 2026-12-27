@@ -126,11 +126,30 @@ on pipelines defined in other configuration repositories in order to build non-t
 
 ##### Environment
 
-When referring to an `environment`, this will allow or deny the configuration repository to create pipelines that 
-refer to [environments](/configuration/managing_environments.html) matching the resource name or pattern specified by the **resource**.
+When referring to an `environment`, this will allow or deny the configuration repository to define 
+[environments](/configuration/managing_environments.html) matching the resource name or pattern specified by the **resource**,
+including their pipelines, agents and environment variables.
 
 You will not need to define environment rules unless you make use of the feature in your pipeline definitions by
 allocating pipelines (and agents) to specific environments.
+
+Starting in GoCD `26.3.0`, a configuration repository can only add pipelines to an environment if they are defined in the
+_same configuration repository_, in any file. Configuration repositories which use the same source repository with a
+different branch or plugin are separate.
+
+Pipelines defined elsewhere should be added to the environment where they are defined, as GoCD merges environments which 
+have the same name. If they are defined in another configuration repository, it will also need a rule allowing it to refer
+to the environment.
+
+Alternatively, a rule for [all](#all) types allows a configuration repository to add any pipeline matching the rule, unless
+denied by an earlier rule. For example, this allows adding a pipeline named `deploy` which is defined elsewhere:
+
+```xml
+<allow action="refer" type="*">deploy</allow>
+```
+
+> Environment variables apply to all pipelines in an environment, regardless of where each is defined. Only allow a
+> configuration repository to refer to an environment if you trust it to affect all pipelines within that environment.
 
 #### 3) Resources
 
