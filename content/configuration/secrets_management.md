@@ -163,6 +163,18 @@ If a Secret Param resolution fails the corresponding task would fail as well. Th
 
     **Note**: `type` can have a wildcard(`*`) but it will not support pattern matching e.g. `pipe*`.
 
+  - Materials of config repositories:
+
+    There is no specific type for config repositories. If the material of a config repository itself uses a Secret Param, it needs a rule with a wildcard **(*)** for type, and a resource which matches the id of the config repository. Allowing the pipeline groups of its pipelines is not enough.
+
+    > In the given example, config repositories with an id starting with `team-a-` can refer to the Secret Configuration, as can any of the supported entities with a matching name.
+
+    ```xml
+    <rules>
+      <allow type="*" action="refer">team-a-*</allow>
+    </rules>
+    ```
+
   - Wildcards **(*)** in **action**:
 
     Using a wildcard **(*)** for action implies a given rule applies to any action on the Secret Config. Currently `refer` is the only supported action.
