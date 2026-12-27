@@ -391,10 +391,24 @@ other without restriction without a rule being defined. You may need additional 
 on pipelines defined in other configuration repositories in order to build non-trivial value-stream-maps
 (chains/sequences of pipelines).</p>
 <h5 id="environment">Environment</h5>
-<p>When referring to an <code>environment</code>, this will allow or deny the configuration repository to create pipelines that
-refer to <a href="../configuration/managing_environments.html">environments</a> matching the resource name or pattern specified by the <strong>resource</strong>.</p>
+<p>When referring to an <code>environment</code>, this will allow or deny the configuration repository to define
+<a href="../configuration/managing_environments.html">environments</a> matching the resource name or pattern specified by the <strong>resource</strong>,
+including their pipelines, agents and environment variables.</p>
 <p>You will not need to define environment rules unless you make use of the feature in your pipeline definitions by
 allocating pipelines (and agents) to specific environments.</p>
+<p>Starting in GoCD <code>26.3.0</code>, a configuration repository can only add pipelines to an environment if they are defined in the
+<em>same configuration repository</em>, in any file. Configuration repositories which use the same source repository with a
+different branch or plugin are separate.</p>
+<p>Pipelines defined elsewhere should be added to the environment where they are defined, as GoCD merges environments which
+have the same name. If they are defined in another configuration repository, it will also need a rule allowing it to refer
+to the environment.</p>
+<p>Alternatively, a rule for <a href="#all">all</a> types allows a configuration repository to add any pipeline matching the rule, unless
+denied by an earlier rule. For example, this allows adding a pipeline named <code>deploy</code> which is defined elsewhere:</p>
+<div class="highlight"><pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#008000;font-weight:bold">&lt;allow</span> <span style="color:#b44">action=</span><span style="color:#b44">&#34;refer&#34;</span> <span style="color:#b44">type=</span><span style="color:#b44">&#34;*&#34;</span><span style="color:#008000;font-weight:bold">&gt;</span>deploy<span style="color:#008000;font-weight:bold">&lt;/allow&gt;</span>
+</span></span></code></pre></div><blockquote>
+<p>Environment variables apply to all pipelines in an environment, regardless of where each is defined. Only allow a
+configuration repository to refer to an environment if you trust it to affect all pipelines within that environment.</p>
+</blockquote>
 <h4 id="3-resources">3) Resources</h4>
 <p>This can be any string and is meant to match on the <strong>name</strong> of any resources of the given rule&rsquo;s <code>type</code>.</p>
 <blockquote>
