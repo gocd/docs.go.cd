@@ -34,7 +34,7 @@ has a number of issues compared to the desktop experience.
 * **MacOS** - all non-EOL versions (Intel or Apple Silicon)
 * **Debian**  - Debian 11 and above
 * **RHEL/CentOS** - CentOS/RHEL version 8+ (or compatible distributions such as AlmaLinux or Rocky Linux)
-* **Ubuntu** - Ubuntu 22 and above
+* **Ubuntu** - Ubuntu 24 and above
 * **Alpine Linux** - all supported non-EOL versions (only with GoCD official container images)
 
 ### Java Dependencies for GoCD (Server and Agent)
